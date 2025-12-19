@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Análisis de Red - ISP</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2196F3;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #f44336;
+            --dark: #333;
+            --light: #f8f9fa;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header { 
+            text-align: center; 
+            border-bottom: 3px solid var(--primary); 
+            padding-bottom: 25px; 
+            margin-bottom: 30px; 
+        }
+        
+        .header h1 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .status-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .status-card.critical {
+            border-left-color: var(--danger);
+            background: #ffebee;
+        }
+        
+        .status-card.good {
+            border-left-color: var(--success);
+            background: #e8f5e8;
+        }
+        
+        .charts-container { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+            margin-bottom: 40px; 
+        }
+        
+        .chart { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .chart h3 {
+            color: var(--dark);
+            margin-top: 0;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+        
+        .summary { 
+            background: var(--light); 
+            padding: 25px; 
+            border-radius: 10px; 
+            margin-bottom: 30px; 
+        }
+        
+        .diagnosis { 
+            background: #e3f2fd; 
+            padding: 25px; 
+            border-radius: 10px; 
+            margin-bottom: 30px; 
+            border-left: 5px solid var(--primary);
+        }
+        
+        .badge { 
+            display: inline-block; 
+            padding: 8px 15px; 
+            border-radius: 20px; 
+            font-size: 14px; 
+            font-weight: bold; 
+            margin: 5px;
+        }
+        
+        .badge-good { background: var(--success); color: white; }
+        .badge-warning { background: var(--warning); color: white; }
+        .badge-bad { background: var(--danger); color: white; }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0;
+        }
+        
+        th, td { 
+            padding: 15px; 
+            text-align: left; 
+            border-bottom: 1px solid #ddd; 
+        }
+        
+        th { 
+            background-color: var(--primary); 
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover { background-color: #f5f5f5; }
+        
+        .test-result {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .router-info {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 Reporte de Calidad de Red - ISP</h1>
+            <p><strong>Generado el:</strong> 2025-11-17 13:08:39</p>
+            <p><strong>Duración del monitoreo:</strong> 5 minutos</p>
+        </div>
+        
+        <div class="status-grid">
+            <div class="status-card good">
+                <h3>🖧 Router Local</h3>
+                <p><strong>Estado:</strong> Estable</p>
+                <p><strong>IP:</strong> 192.168.1.254</p>
+                <p><strong>Web:</strong> ✅ Accesible</p>
+            </div>
+            
+            <div class="status-card good">
+                <h3>🌍 Internet</h3>
+                <p><strong>Pérdida:</strong> 1.9%</p>
+                <p><strong>Latencia:</strong> 14.3 ms</p>
+                <p><strong>Jitter:</strong> 38.0 ms</p>
+            </div>
+            
+            <div class="status-card good">
+                <h3>⚡ Velocidad</h3>
+                <p><strong>Descarga:</strong> 82.6 Mbps</p><p><strong>Subida:</strong> 12.0 Mbps</p>
+            </div>
+        </div>
+
+        <div class="router-info">
+            <h3>🔍 Información del Router</h3>
+            <p>El router <strong>192.168.1.254</strong> no responde a pings ICMP. Esto es normal en muchos routers por razones de seguridad.</p>
+            <p><strong>Interfaz web:</strong> ✅ ACCESIBLE - El router funciona correctamente</p>
+            <p>💡 <strong>Consejo:</strong> Los pings están deshabilitados por seguridad, pero el router funciona correctamente.</p>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart">
+                <h3>📈 Latencia a Internet</h3>
+                <canvas id="latencyChart"></canvas>
+            </div>
+            <div class="chart">
+                <h3>⚡ Jitter de Conexión</h3>
+                <canvas id="jitterChart"></canvas>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>📊 Métricas de Calidad</h2>
+            <table>
+                <tr><th>Métrica</th><th>Valor</th><th>Estado</th><th>Recomendación</th></tr>
+                <tr>
+                    <td>Pérdida de Paquetes</td>
+                    <td>1.93%</td>
+                    <td><span class="badge badge-warning">Aceptable</span></td>
+                    <td>⚠️ Monitorear</td>
+                </tr>
+                <tr>
+                    <td>Latencia Promedio</td>
+                    <td>14.3 ms</td>
+                    <td><span class="badge badge-good">Excelente</span></td>
+                    <td>✅ Ideal</td>
+                </tr>
+                <tr>
+                    <td>Jitter Máximo</td>
+                    <td>38.0 ms</td>
+                    <td><span class="badge badge-bad">Pobre</span></td>
+                    <td>❌ Inestable</td>
+                </tr>
+                <tr>
+                    <td>Spikes de Latencia</td>
+                    <td>1</td>
+                    <td><span class="badge badge-good">Excelente</span></td>
+                    <td>✅ Estable</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="diagnosis">
+            <h2>🎯 Diagnóstico Técnico</h2>
+            <div class="status-grid">
+                <div class="test-result">
+                    <h4>🔄 Bufferbloat</h4>
+                    <p><strong>Último test:</strong> A+ (Excelente)</p><p><strong>Aumento:</strong> +9.3ms</p>
+                </div>
+                
+                <div class="test-result">
+                    <h4>🛣️ Traceroute</h4>
+                    <p><strong>Saltos problemáticos:</strong> 0</p>
+                </div>
+            </div>
+            
+            <h3>Recomendaciones:</h3>
+            <ul>
+                <li>✅ ✅ Router: Interfaz web accesible (pings probablemente deshabilitados por seguridad)</li><li>✅ ✅ Internet: Conectividad OK (11.0ms)</li>
+                <li>📊 Se detectaron 4 timeouts en internet (1.9%)</li>
+                <li>⚡ Velocidad consistente: 82.6 Mbps descarga / 12.0 Mbps subida
+            </ul>
+        </div>
+
+        <h3>📊 Historial de Bufferbloat</h3><table><tr><th>Hora</th><th>Base</th><th>Máximo</th><th>Aumento</th><th>Calificación</th></tr>
+            <tr>
+                <td>13:03:45</td>
+                <td>15.0ms</td>
+                <td>32.0ms</td>
+                <td>+17.0ms</td>
+                <td>A+ (Excelente)</td>
+            </tr>
+            
+            <tr>
+                <td>13:05:46</td>
+                <td>12.0ms</td>
+                <td>15.0ms</td>
+                <td>+3.0ms</td>
+                <td>A+ (Excelente)</td>
+            </tr>
+            
+            <tr>
+                <td>13:07:46</td>
+                <td>9.7ms</td>
+                <td>19.0ms</td>
+                <td>+9.3ms</td>
+                <td>A+ (Excelente)</td>
+            </tr>
+            </table>
+<h3>🚀 Historial de Velocidad</h3><table><tr><th>Hora</th><th>Descarga</th><th>Subida</th><th>Ping</th><th>Servidor</th></tr>
+                <tr>
+                    <td>13:04:08</td>
+                    <td>81.8 Mbps</td>
+                    <td>12.3 Mbps</td>
+                    <td>35.2 ms</td>
+                    <td>Sáenz Peña</td>
+                </tr>
+                
+                <tr>
+                    <td>13:08:08</td>
+                    <td>82.6 Mbps</td>
+                    <td>12.0 Mbps</td>
+                    <td>33.3 ms</td>
+                    <td>Resistencia</td>
+                </tr>
+                </table>
+    </div>
+
+    <script>
+        // Datos para gráficos
+        const timestamps = ['13:03:39', '13:04:09', '13:04:10', '13:04:11', '13:04:12', '13:04:13', '13:04:14', '13:04:15', '13:04:16', '13:04:17', '13:04:18', '13:04:19', '13:04:20', '13:04:21', '13:04:23', '13:04:24', '13:04:25', '13:04:26', '13:04:27', '13:04:28', '13:04:29', '13:04:30', '13:04:31', '13:04:32', '13:04:33', '13:04:34', '13:04:35', '13:04:36', '13:04:37', '13:04:38', '13:04:39', '13:04:40', '13:04:41', '13:04:43', '13:04:44', '13:04:45', '13:04:46', '13:04:47', '13:04:48', '13:04:49', '13:04:50', '13:04:53', '13:04:54', '13:04:55', '13:04:56', '13:04:57', '13:04:58', '13:04:59', '13:05:00', '13:05:01', '13:05:02', '13:05:03', '13:05:05', '13:05:06', '13:05:07', '13:05:08', '13:05:09', '13:05:10', '13:05:11', '13:05:12', '13:05:13', '13:05:14', '13:05:15', '13:05:16', '13:05:17', '13:05:18', '13:05:19', '13:05:20', '13:05:22', '13:05:23', '13:05:24', '13:05:25', '13:05:26', '13:05:27', '13:05:28', '13:05:29', '13:05:30', '13:05:31', '13:05:32', '13:05:33', '13:05:34', '13:05:35', '13:05:36', '13:05:37', '13:05:39', '13:05:40', '13:05:47', '13:05:48', '13:05:49', '13:05:50', '13:05:51', '13:05:52', '13:05:53', '13:05:54', '13:05:55', '13:05:56', '13:05:57', '13:05:58', '13:06:00', '13:06:01', '13:06:02', '13:06:03', '13:06:04', '13:06:05', '13:06:06', '13:06:07', '13:06:08', '13:06:09', '13:06:10', '13:06:11', '13:06:12', '13:06:13', '13:06:14', '13:06:15', '13:06:17', '13:06:18', '13:06:19', '13:06:20', '13:06:21', '13:06:22', '13:06:23', '13:06:24', '13:06:25', '13:06:26', '13:06:27', '13:06:28', '13:06:29', '13:06:30', '13:06:31', '13:06:32', '13:06:33', '13:06:35', '13:06:36', '13:06:37', '13:06:38', '13:06:39', '13:06:40', '13:06:41', '13:06:42', '13:06:43', '13:06:44', '13:06:45', '13:06:46', '13:06:47', '13:06:48', '13:06:49', '13:06:50', '13:06:51', '13:06:53', '13:06:54', '13:06:55', '13:06:56', '13:06:57', '13:06:58', '13:06:59', '13:07:00', '13:07:01', '13:07:02', '13:07:03', '13:07:04', '13:07:05', '13:07:06', '13:07:07', '13:07:08', '13:07:10', '13:07:11', '13:07:12', '13:07:13', '13:07:14', '13:07:15', '13:07:16', '13:07:17', '13:07:20', '13:07:21', '13:07:22', '13:07:23', '13:07:26', '13:07:27', '13:07:28', '13:07:29', '13:07:30', '13:07:31', '13:07:32', '13:07:33', '13:07:34', '13:07:35', '13:07:37', '13:07:38', '13:07:39', '13:07:40', '13:08:19', '13:08:21', '13:08:22', '13:08:23', '13:08:24', '13:08:25', '13:08:26', '13:08:27', '13:08:28', '13:08:29', '13:08:32', '13:08:33', '13:08:34', '13:08:35', '13:08:36', '13:08:37', '13:08:38'];
+        const externalLatency = [11.0, 16.0, 22.0, 10.0, 7.0, 14.0, 8.0, 13.0, 22.0, 8.0, 8.0, 7.0, 41.0, 12.0, 18.0, 43.0, 16.0, 19.0, 10.0, 9.0, 14.0, 7.0, 11.0, 9.0, 30.0, 20.0, 16.0, 13.0, 9.0, 16.0, 10.0, 13.0, 12.0, 13.0, 9.0, 14.0, 22.0, 21.0, 15.0, 8.0, 7.0, 9.0, 15.0, 20.0, 12.0, 16.0, 11.0, 13.0, 8.0, 14.0, 25.0, 13.0, 11.0, 14.0, 27.0, 21.0, 14.0, 14.0, 15.0, 10.0, 8.0, 13.0, 12.0, 14.0, 13.0, 22.0, 16.0, 8.0, 10.0, 14.0, 11.0, 10.0, 9.0, 22.0, 15.0, 34.0, 13.0, 12.0, 16.0, 23.0, 14.0, 8.0, 12.0, 25.0, 14.0, 22.0, 13.0, 14.0, 52.0, 17.0, 14.0, 11.0, 20.0, 14.0, 15.0, 18.0, 7.0, 10.0, 8.0, 15.0, 8.0, 8.0, 13.0, 7.0, 14.0, 16.0, 45.0, 21.0, 9.0, 14.0, 15.0, 13.0, 12.0, 8.0, 10.0, 12.0, 8.0, 10.0, 8.0, 19.0, 14.0, 16.0, 9.0, 10.0, 39.0, 11.0, 10.0, 13.0, 12.0, 11.0, 8.0, 12.0, 14.0, 15.0, 8.0, 23.0, 11.0, 25.0, 10.0, 8.0, 11.0, 7.0, 10.0, 11.0, 12.0, 11.0, 7.0, 15.0, 16.0, 11.0, 11.0, 14.0, 14.0, 11.0, 12.0, 11.0, 17.0, 9.0, 38.0, 31.0, 11.0, 17.0, 13.0, 8.0, 21.0, 14.0, 23.0, 9.0, 12.0, 10.0, 12.0, 11.0, 18.0, 10.0, 19.0, 16.0, 18.0, 19.0, 14.0, 25.0, 14.0, 15.0, 18.0, 9.0, 9.0, 10.0, 11.0, 8.0, 7.0, 10.0, 7.0, 17.0, 14.0, 25.0, 12.0, 16.0, 12.0, 9.0, 11.0, 11.0, 9.0, 15.0, 11.0];
+        const externalJitter = [0, 5.0, 6.0, 12.0, 3.0, 7.0, 6.0, 5.0, 9.0, 14.0, 0.0, 1.0, 34.0, 29.0, 6.0, 25.0, 27.0, 3.0, 9.0, 1.0, 5.0, 7.0, 4.0, 2.0, 21.0, 10.0, 4.0, 3.0, 4.0, 7.0, 6.0, 3.0, 1.0, 1.0, 4.0, 5.0, 8.0, 1.0, 6.0, 7.0, 1.0, 2.0, 6.0, 5.0, 8.0, 4.0, 5.0, 2.0, 5.0, 6.0, 11.0, 12.0, 2.0, 3.0, 13.0, 6.0, 7.0, 0.0, 1.0, 5.0, 2.0, 5.0, 1.0, 2.0, 1.0, 9.0, 6.0, 8.0, 2.0, 4.0, 3.0, 1.0, 1.0, 13.0, 7.0, 19.0, 21.0, 1.0, 4.0, 7.0, 9.0, 6.0, 4.0, 13.0, 11.0, 8.0, 9.0, 1.0, 38.0, 35.0, 3.0, 3.0, 9.0, 6.0, 1.0, 3.0, 11.0, 3.0, 2.0, 7.0, 7.0, 0.0, 5.0, 6.0, 7.0, 2.0, 29.0, 24.0, 12.0, 5.0, 1.0, 2.0, 1.0, 4.0, 2.0, 2.0, 4.0, 2.0, 2.0, 11.0, 5.0, 2.0, 7.0, 1.0, 29.0, 28.0, 1.0, 3.0, 1.0, 1.0, 3.0, 4.0, 2.0, 1.0, 7.0, 15.0, 12.0, 14.0, 15.0, 2.0, 3.0, 4.0, 3.0, 1.0, 1.0, 1.0, 4.0, 8.0, 1.0, 5.0, 0.0, 3.0, 0.0, 3.0, 1.0, 1.0, 6.0, 8.0, 29.0, 7.0, 20.0, 6.0, 4.0, 5.0, 13.0, 7.0, 9.0, 14.0, 3.0, 2.0, 2.0, 1.0, 7.0, 8.0, 9.0, 3.0, 2.0, 1.0, 5.0, 11.0, 11.0, 1.0, 3.0, 9.0, 0.0, 1.0, 1.0, 3.0, 1.0, 3.0, 3.0, 10.0, 3.0, 11.0, 13.0, 4.0, 4.0, 3.0, 2.0, 0.0, 2.0, 6.0, 4.0];
+
+        // Gráfico de Latencia
+        new Chart(document.getElementById('latencyChart'), {
+            type: 'line',
+            data: {
+                labels: timestamps,
+                datasets: [{
+                    label: 'Latencia a Internet',
+                    data: externalLatency,
+                    borderColor: '#2196F3',
+                    backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: { display: true, text: 'Latencia en Tiempo Real' },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Latencia (ms)' },
+                        grid: { color: 'rgba(0,0,0,0.1)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Gráfico de Jitter
+        new Chart(document.getElementById('jitterChart'), {
+            type: 'line',
+            data: {
+                labels: timestamps,
+                datasets: [{
+                    label: 'Jitter de Conexión',
+                    data: externalJitter,
+                    borderColor: '#FF9800',
+                    backgroundColor: 'rgba(255, 152, 0, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: { display: true, text: 'Variación de Latencia (Jitter)' },
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Jitter (ms)' },
+                        grid: { color: 'rgba(0,0,0,0.1)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+    
